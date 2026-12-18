@@ -9,13 +9,14 @@ import {
   Github,
   Calendar,
   Copy,
+  FileDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { socialLinks } from "@/data/projects";
+import { resumes, socialLinks } from "@/data/projects";
 
 const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -163,7 +164,7 @@ const ContactForm = () => {
               id="message"
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              placeholder="Tell me about your project..."
+              placeholder="Tell me about the role or project..."
               rows={5}
               className={`${inputBaseStyles} ${
                 errors.message ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/40" : ""
@@ -235,14 +236,26 @@ const ContactForm = () => {
         </div>
 
         <div className="glass-card p-6">
-          <h3 className="text-lg font-display font-semibold text-foreground">Schedule a Call</h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Prefer a video call? Book a 30-minute intro to discuss your scope.
-          </p>
+          <h3 className="text-lg font-display font-semibold text-foreground">Resume</h3>
+          <p className="mt-2 text-sm text-muted-foreground">One page, in three languages.</p>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            {resumes.map((resume) => (
+              <a
+                key={resume.href}
+                href={resume.href}
+                download
+                className="flex items-center gap-2 rounded-2xl border border-primary/15 bg-primary/5 px-3 py-2 text-xs text-foreground transition-colors hover:border-primary/40"
+              >
+                <FileDown className="h-4 w-4 shrink-0 text-primary" />
+                {resume.label}
+              </a>
+            ))}
+          </div>
+          <p className="mt-5 text-sm text-muted-foreground">Prefer a quick intro call?</p>
           <a href={scheduleMailtoUrl}>
             <Button variant="outline" className="mt-4 w-full">
               <Calendar className="h-4 w-4" />
-              Book a Call
+              Book an intro call
             </Button>
           </a>
         </div>
@@ -257,10 +270,10 @@ const ContactForm = () => {
               Availability
             </h3>
             <p className="mt-2 text-sm text-foreground">
-              Open to remote freelance and long-term collaborations.
+              Open to remote full-time or long-term contract roles with international teams.
             </p>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground md:mt-0">Global clients, USD payments.</p>
+          <p className="mt-4 text-sm text-muted-foreground md:mt-0">São Paulo, Brazil · UTC-3</p>
         </div>
       </div>
     </>

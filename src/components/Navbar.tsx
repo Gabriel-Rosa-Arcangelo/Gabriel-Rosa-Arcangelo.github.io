@@ -1,9 +1,9 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Github, Linkedin, ExternalLink } from "lucide-react";
+import { Menu, X, Github, Linkedin, FileDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { socialLinks } from "@/data/projects";
+import { resumes, socialLinks } from "@/data/projects";
 
 const navItems = [
   { label: "Home", href: "/", sectionId: "home" },
@@ -152,8 +152,8 @@ const Navbar = () => {
       <div className="container relative">
         <div className="flex h-16 items-center justify-between md:h-20">
           <Link to="/" className="flex items-center" onClick={scrollToTop}>
-            <span className="font-display text-xl md:text-2xl font-semibold text-foreground">
-              Gabriel Rosa
+            <span className="font-display text-lg md:text-xl font-semibold text-foreground">
+              Gabriel Rosa Arcangelo
             </span>
           </Link>
 
@@ -193,12 +193,12 @@ const Navbar = () => {
             >
               <Linkedin className="h-5 w-5" />
             </a>
-            <Link to="/contact" onClick={(event) => handleNavClick(event, "/contact", "contact")}>
+            <a href={resumes[0].href} download>
               <Button size="sm" className="btn-glow">
-                Let&apos;s Talk
-                <ExternalLink className="h-4 w-4" />
+                <FileDown className="h-4 w-4" />
+                Resume
               </Button>
-            </Link>
+            </a>
           </div>
 
           <button
@@ -252,16 +252,12 @@ const Navbar = () => {
                 >
                   <Linkedin className="h-5 w-5" />
                 </a>
-                <Link
-                  to="/contact"
-                  className="flex-1"
-                  onClick={(event) => handleNavClick(event, "/contact", "contact")}
-                >
+                <a href={resumes[0].href} download className="flex-1">
                   <Button size="sm" className="w-full btn-glow">
-                    Let&apos;s Talk
-                    <ExternalLink className="h-4 w-4" />
+                    <FileDown className="h-4 w-4" />
+                    Resume
                   </Button>
-                </Link>
+                </a>
               </div>
             </div>
           </motion.div>

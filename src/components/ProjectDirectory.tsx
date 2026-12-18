@@ -8,7 +8,11 @@ interface ProjectDirectoryProps {
   projects: Project[];
 }
 
-const ProjectDirectory = ({ projects }: ProjectDirectoryProps) => (
+const ProjectDirectory = ({ projects }: ProjectDirectoryProps) => {
+  const current = projects.filter((p) => !p.archived);
+  const earlier = projects.filter((p) => p.archived);
+
+  return (
   <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-card/70">
     <div className="hidden grid-cols-[1.4fr_1fr_0.6fr] gap-4 border-b border-white/10 px-6 py-4 text-[10px] font-mono uppercase tracking-[0.22em] text-muted-foreground md:grid">
       <span>Project</span>
@@ -16,7 +20,7 @@ const ProjectDirectory = ({ projects }: ProjectDirectoryProps) => (
       <span className="text-right">Links</span>
     </div>
     <div className="divide-y divide-white/10">
-      {projects.map((project, index) => (
+      {current.map((project, index) => (
         <motion.div
           key={project.id}
           initial={{ opacity: 0, y: 14 }}
@@ -62,7 +66,22 @@ const ProjectDirectory = ({ projects }: ProjectDirectoryProps) => (
         </motion.div>
       ))}
     </div>
+    {earlier.length > 0 && (
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 px-5 py-4 text-xs text-muted-foreground md:px-6">
+        <span className="font-mono uppercase tracking-[0.2em]">Earlier work</span>
+        {earlier.map((project) => (
+          <Link
+            key={project.id}
+            to={`/projects/${project.slug}`}
+            className="transition-colors hover:text-primary"
+          >
+            {project.title}
+          </Link>
+        ))}
+      </div>
+    )}
   </div>
-);
+  );
+};
 
 export default ProjectDirectory;

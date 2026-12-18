@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, FileDown, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { socialLinks } from "@/data/projects";
+import { resumes, socialLinks } from "@/data/projects";
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -15,13 +15,13 @@ const Footer = () => {
           <div>
             <Link to="/" className="flex items-center gap-3">
               <div className="flex flex-col leading-none">
-                <span className="font-display text-lg font-semibold text-foreground">Gabriel Rosa</span>
-                <span className="text-xs text-muted-foreground">Senior Backend Engineer</span>
+                <span className="font-display text-lg font-semibold text-foreground">Gabriel Rosa Arcangelo</span>
+                <span className="text-xs text-muted-foreground">Senior Python/Django &amp; AI Engineer</span>
               </div>
             </Link>
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
-              Senior Backend Engineer | Python | Django | APIs | Data Pipelines | Celery | PostgreSQL | AWS (S3/R2) |
-              Healthcare &amp; Lab Automation
+              Python · Django · PostgreSQL · Celery · Redis · AWS · LLM integrations, AI agents &amp; MCP.
+              Building the software layer between models and real users.
             </p>
             <div className="mt-4 flex items-center gap-3">
               <a
@@ -54,17 +54,18 @@ const Footer = () => {
 
           <div className="glass-card p-6">
             <h4 className="text-lg font-display font-semibold text-foreground">
-              Ready to plan your backend?
+              Hiring for your team?
             </h4>
             <p className="mt-2 text-sm text-muted-foreground">
-              Share your scope and timeline. I reply with next steps and a clear plan.
+              Grab my resume or send a message. I&apos;m open to remote backend and AI engineering roles.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link to="/contact">
+              <a href={resumes[0].href} download>
                 <Button size="sm" className="btn-glow">
-                  Start a Project
+                  <FileDown className="h-4 w-4" />
+                  Download CV
                 </Button>
-              </Link>
+              </a>
               <Link to="/projects">
                 <Button size="sm" variant="outline">
                   View Work
@@ -73,9 +74,9 @@ const Footer = () => {
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
               {[
-                "Remote-friendly",
-                "USD payments",
+                "Remote",
                 "UTC-3",
+                "English · Portuguese · Italian",
               ].map((item) => (
                 <span key={item} className="tech-badge">
                   {item}
