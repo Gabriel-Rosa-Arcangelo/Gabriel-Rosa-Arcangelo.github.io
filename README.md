@@ -1,6 +1,6 @@
 # Gabriel Rosa Arcangelo — Senior Python/Django & AI Engineer Portfolio
 
-Live at **https://gabrielrosadev.tech**. Portfolio for backend and AI engineering, focused on clean presentation for recruiters and hiring managers. Built as a single landing page with structured sections, case studies, and clear contact options.
+Live at **https://gabriel-rosa-arcangelo.github.io**. Portfolio for backend and AI engineering, focused on clean presentation for recruiters and hiring managers. Built as a single landing page with structured sections, case studies, and clear contact options.
 
 ## Highlights
 
@@ -9,7 +9,7 @@ Live at **https://gabrielrosadev.tech**. Portfolio for backend and AI engineerin
 - Floating tech stack panel + real technology icons
 - Public case studies plus capability-level confidential work summaries
 - Contact flow with email draft, quick social links, and downloadable resumes (EN, EN Letter, PT-BR, ES)
-- Social preview image, sitemap, and a real 404 response on Vercel
+- Hosted on GitHub Pages (free); social preview image, sitemap, and a real 404 response
 
 ## Tech Stack
 

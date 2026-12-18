@@ -516,6 +516,6 @@ export const resumes = [
 export const socialLinks = {
   github: "https://github.com/Gabriel-Rosa-Arcangelo",
   linkedin: "https://www.linkedin.com/in/gabriel-rosa-arcangelo/",
-  website: "https://gabrielrosadev.tech/",
+  website: "https://gabriel-rosa-arcangelo.github.io/",
   email: "grosarcangelo@gmail.com",
 };
