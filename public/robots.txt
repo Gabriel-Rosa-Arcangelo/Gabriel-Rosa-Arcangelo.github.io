@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://gabrielrosadev.tech/sitemap.xml
+Sitemap: https://gabriel-rosa-arcangelo.github.io/sitemap.xml
