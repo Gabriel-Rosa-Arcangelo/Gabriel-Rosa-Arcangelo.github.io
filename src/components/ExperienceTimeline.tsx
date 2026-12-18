@@ -23,7 +23,8 @@ const ExperienceTimeline = ({ experience }: ExperienceTimelineProps) => (
       {experience.map((item, index) => {
         const isCurrent = item.period.includes("Present");
         const initials = item.company
-          .split(" ")
+          .split(/\s+/)
+          .filter((word) => /^[A-Za-zÀ-ÿ]/.test(word))
           .slice(0, 2)
           .map((word) => word[0])
           .join("");

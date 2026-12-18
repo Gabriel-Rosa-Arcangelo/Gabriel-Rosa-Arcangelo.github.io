@@ -7,11 +7,11 @@ interface SkillsSectionProps {
 
 const categories: { key: string; name: string }[] = [
   { key: "backend", name: "Backend" },
+  { key: "ai", name: "AI" },
   { key: "data", name: "Data" },
-  { key: "database", name: "Database" },
   { key: "frontend", name: "Frontend" },
-  { key: "devops", name: "DevOps" },
-  { key: "domain", name: "Domain" },
+  { key: "devops", name: "DevOps & Cloud" },
+  { key: "testing", name: "Testing & Docs" },
 ];
 
 const SkillsSection = ({ skills }: SkillsSectionProps) => {

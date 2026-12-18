@@ -20,98 +20,10 @@ export interface Project {
   architecture?: string;
   keyFeatures?: string[];
   organization?: string;
+  archived?: boolean;
 }
 
 export const projects: Project[] = [
-  {
-    id: "5",
-    title: "NGS Lab Hub",
-    slug: "ngs-lab-hub",
-    type: "Fullstack (Django REST API + React + Celery)",
-    oneLiner:
-      "Portfolio-grade NGS data platform with async report exports, MinIO storage, and role-based access.",
-    images: [
-      "/ngs-hub/dashboard.png",
-      "/ngs-hub/samples-crud.png",
-      "/ngs-hub/export-detail.png",
-      "/ngs-hub/minio-objects.png",
-    ],
-    highlights: [
-      "JWT authentication with access/refresh flow and /me endpoint",
-      "Role-based authorization (ADMIN/USER) for samples and exports visibility",
-      "NGS sample CRUD with pipeline metrics (reads, Q30, depth, variants, status)",
-      "Async export jobs with Celery + Redis, progress counters, and execution event logs",
-      "CSV/XLSX/ZIP report generation with secure presigned download links",
-      "MinIO (S3-compatible) artifact storage plus cleanup lifecycle for expired exports",
-    ],
-    stack: [
-      "Django",
-      "REST API",
-      "JWT",
-      "Celery",
-      "Redis",
-      "PostgreSQL",
-      "MinIO",
-      "React",
-      "Vite",
-      "TypeScript",
-      "Tailwind",
-      "Docker",
-      "OpenAPI/Swagger",
-    ],
-    links: {
-      github: "https://github.com/Gabriel-Rosa-Arcangelo/ngs-lab-hub",
-    },
-    featured: true,
-    category: ["Django", "REST API", "Automation", "React", "Healthcare"],
-    problem:
-      "NGS teams need reliable, auditable pipelines to track sequencing samples and generate exports without blocking API performance or exposing sensitive data.",
-    solution:
-      "A fullstack platform that separates interactive API requests from heavy export processing using Celery workers, then delivers artifacts through secure presigned URLs.",
-    architecture:
-      "React + TypeScript dashboard (Vite/Tailwind) calling a Django REST API secured by JWT; PostgreSQL as system-of-record; Celery + Redis for async jobs; MinIO S3-compatible storage for generated artifacts; periodic cleanup jobs for expired exports.",
-    keyFeatures: [
-      "End-to-end NGS workflow: sample registry, pipeline states, and export lifecycle",
-      "Operational dashboard with KPIs, recent samples, and report generation trends",
-      "Exports API with job statuses, detail pages, and task-level execution events",
-      "Multiple export formats (CSV, XLSX, ZIP) for different downstream workflows",
-      "OpenAPI/Swagger documentation and Docker Compose local production-like setup",
-    ],
-  },
-  {
-    id: "6",
-    title: "Assay Run Orchestrator",
-    slug: "assay-run-orchestrator",
-    type: "Backend platform (Django REST API + Celery)",
-    oneLiner:
-      "Synthetic assay-run orchestration with auditable state transitions, QC metrics, RBAC, and async manifests.",
-    highlights: [
-      "Multi-organization RBAC with admin, operator, and viewer roles",
-      "Transactional state machine with explicit allowed transitions",
-      "Immutable audit events for run, QC, and export operations",
-      "Organization-scoped async CSV manifests with Celery",
-      "Nine automated tests plus validated OpenAPI and CI",
-    ],
-    stack: ["Django", "REST API", "JWT", "Celery", "Redis", "PostgreSQL", "Docker", "OpenAPI/Swagger"],
-    links: {
-      github: "https://github.com/Gabriel-Rosa-Arcangelo/assay-run-orchestrator",
-    },
-    featured: true,
-    category: ["Django", "REST API", "Celery", "Automation", "Healthcare"],
-    problem:
-      "Operational teams need a reliable way to coordinate assay runs, review QC metrics, and understand every state change without exposing real laboratory workflows.",
-    solution:
-      "A fully synthetic API that demonstrates organization-scoped operations, transactional state transitions, immutable audit events, and asynchronous manifest exports.",
-    architecture:
-      "JWT clients call a Django REST API backed by PostgreSQL; Celery and Redis generate organization-scoped CSV manifests; every sensitive operation records an immutable audit event.",
-    keyFeatures: [
-      "Explicit CREATED → READY → RUNNING → QC_REVIEW → RELEASED state flow",
-      "Configurable QC limits with computed pass status",
-      "Viewer and operator permission boundaries covered by tests",
-      "Docker Compose demo with synthetic seed data",
-      "No client code, patient data, report templates, or real assay rules",
-    ],
-  },
   {
     id: "7",
     title: "Partner Integration Gateway",
@@ -148,6 +60,95 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "6",
+    title: "Assay Run Orchestrator",
+    slug: "assay-run-orchestrator",
+    type: "Backend platform (Django REST API + Celery)",
+    oneLiner:
+      "Workflow orchestration API with auditable state transitions, QC metrics, multi-organization RBAC, and async exports.",
+    highlights: [
+      "Multi-organization RBAC with admin, operator, and viewer roles",
+      "Transactional state machine with explicit allowed transitions",
+      "Immutable audit events for run, QC, and export operations",
+      "Organization-scoped async CSV manifests with Celery",
+      "Nine automated tests plus validated OpenAPI and CI",
+    ],
+    stack: ["Django", "REST API", "JWT", "Celery", "Redis", "PostgreSQL", "Docker", "OpenAPI/Swagger"],
+    links: {
+      github: "https://github.com/Gabriel-Rosa-Arcangelo/assay-run-orchestrator",
+    },
+    featured: true,
+    category: ["Django", "REST API", "Celery", "Automation"],
+    problem:
+      "Operational teams need a reliable way to coordinate assay runs, review QC metrics, and understand every state change without exposing real laboratory workflows.",
+    solution:
+      "A fully synthetic API that demonstrates organization-scoped operations, transactional state transitions, immutable audit events, and asynchronous manifest exports.",
+    architecture:
+      "JWT clients call a Django REST API backed by PostgreSQL; Celery and Redis generate organization-scoped CSV manifests; every sensitive operation records an immutable audit event.",
+    keyFeatures: [
+      "Explicit CREATED → READY → RUNNING → QC_REVIEW → RELEASED state flow",
+      "Configurable QC limits with computed pass status",
+      "Viewer and operator permission boundaries covered by tests",
+      "Docker Compose demo with synthetic seed data",
+      "No client code, patient data, report templates, or real assay rules",
+    ],
+  },
+  {
+    id: "5",
+    title: "NGS Lab Hub",
+    slug: "ngs-lab-hub",
+    type: "Fullstack (Django REST API + React + Celery)",
+    oneLiner:
+      "Full-stack data platform with async report exports, S3-compatible storage, presigned downloads, and role-based access.",
+    images: [
+      "/ngs-hub/dashboard.png",
+      "/ngs-hub/samples-crud.png",
+      "/ngs-hub/export-detail.png",
+      "/ngs-hub/minio-objects.png",
+    ],
+    highlights: [
+      "JWT authentication with access/refresh flow and /me endpoint",
+      "Role-based authorization (ADMIN/USER) for samples and exports visibility",
+      "NGS sample CRUD with pipeline metrics (reads, Q30, depth, variants, status)",
+      "Async export jobs with Celery + Redis, progress counters, and execution event logs",
+      "CSV/XLSX/ZIP report generation with secure presigned download links",
+      "MinIO (S3-compatible) artifact storage plus cleanup lifecycle for expired exports",
+    ],
+    stack: [
+      "Django",
+      "REST API",
+      "JWT",
+      "Celery",
+      "Redis",
+      "PostgreSQL",
+      "MinIO",
+      "React",
+      "Vite",
+      "TypeScript",
+      "Tailwind",
+      "Docker",
+      "OpenAPI/Swagger",
+    ],
+    links: {
+      github: "https://github.com/Gabriel-Rosa-Arcangelo/ngs-lab-hub",
+    },
+    featured: true,
+    category: ["Django", "REST API", "Automation", "React"],
+    problem:
+      "NGS teams need reliable, auditable pipelines to track sequencing samples and generate exports without blocking API performance or exposing sensitive data.",
+    solution:
+      "A fullstack platform that separates interactive API requests from heavy export processing using Celery workers, then delivers artifacts through secure presigned URLs.",
+    architecture:
+      "React + TypeScript dashboard (Vite/Tailwind) calling a Django REST API secured by JWT; PostgreSQL as system-of-record; Celery + Redis for async jobs; MinIO S3-compatible storage for generated artifacts; periodic cleanup jobs for expired exports.",
+    keyFeatures: [
+      "End-to-end NGS workflow: sample registry, pipeline states, and export lifecycle",
+      "Operational dashboard with KPIs, recent samples, and report generation trends",
+      "Exports API with job statuses, detail pages, and task-level execution events",
+      "Multiple export formats (CSV, XLSX, ZIP) for different downstream workflows",
+      "OpenAPI/Swagger documentation and Docker Compose local production-like setup",
+    ],
+  },
+  {
     id: "1",
     title: "Nebula Analytics",
     slug: "nebula-analytics",
@@ -164,7 +165,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/Gabriel-Rosa-Arcangelo/nebula-analytics",
     },
-    featured: false,
+    featured: true,
     category: ["Django", "REST API", "React"],
     problem: "Businesses need real-time visibility into their analytics data but often struggle with scattered data sources and lack of actionable insights.",
     solution: "A unified analytics platform that aggregates multiple data sources, processes them through a Django REST API, and presents them in an intuitive React dashboard with real-time updates.",
@@ -228,7 +229,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/Gabriel-Rosa-Arcangelo/healthcare-api",
     },
-    featured: true,
+    featured: false,
     category: ["Django", "REST API", "Celery", "Healthcare"],
     problem: "Clinical workflow demos need a structured API to manage synthetic patients, samples, results, and generated reports.",
     solution: "A portfolio REST API with JWT authentication, filtering, documented endpoints, and asynchronous PDF report generation.",
@@ -259,6 +260,7 @@ export const projects: Project[] = [
       github: "https://github.com/Gabriel-Rosa-Arcangelo/RIB0212-2023-1",
     },
     featured: false,
+    archived: true,
     category: ["ML", "Healthcare"],
     problem: "Manual identification of sacroiliac regions in medical imaging is time-intensive and requires specialized radiological expertise.",
     solution: "A deep learning-based object detection pipeline that automates the identification of sacroiliac regions, reducing analysis time and supporting radiologists.",
@@ -289,6 +291,7 @@ export const projects: Project[] = [
       github: "https://github.com/Gabriel-Rosa-Arcangelo/g2p-app",
     },
     featured: false,
+    archived: true,
     category: ["Django", "Automation", "Healthcare"],
     problem:
       "Sequence-processing workflows need a clear submission and report-retrieval experience while keeping operational details and sensitive data out of a public demonstration.",
@@ -308,223 +311,211 @@ export const projects: Project[] = [
 
 export const ndaProjects: Project[] = [
   {
-    id: "nda-1",
-    title: "Healthcare & Biotech Operations",
-    slug: "bioma-healthcare-biotech-operations",
+    id: "nda-yello",
+    title: "Enterprise SaaS Platform",
+    slug: "yello-enterprise-saas",
+    type: "Current role",
+    organization: "Yello · Symba",
+    oneLiner:
+      "Backend for a US enterprise SaaS platform that runs internship, apprenticeship, and onboarding programs.",
+    highlights: [
+      "Multi-tenant data isolation and organization-level access control",
+      "Enterprise SSO (SAML) integrations for corporate customers",
+      "Async and scheduled workflows with Celery, Celery Beat, and Redis",
+      "Security hardening and broader test coverage (pytest, Vitest)",
+    ],
+    stack: ["Python", "Django", "Django REST Framework", "Celery", "Redis", "PostgreSQL"],
+    links: {},
+    featured: false,
+    category: ["Automation"],
+    isNDA: true,
+  },
+  {
+    id: "nda-bioma",
+    title: "Operations Platform & Integrations",
+    slug: "bioma-operations-platform",
     type: "Confidential client work",
     organization: "Bioma Genetics",
     oneLiner:
-      "Backend systems supporting laboratory operations, biological data processing, and clinical integrations.",
+      "Backend services, partner integrations, and automated reporting for a biotech company's operations platform.",
     highlights: [
-      "Clinical and omics data validation and structuring",
-      "REST APIs supporting operational integrations",
-      "Asynchronous processing for data-heavy workflows",
+      "Data ingestion and validation services",
+      "REST APIs for partner and internal system integrations",
+      "Celery pipelines for large-volume data processing",
       "Automated PDF and Excel report generation",
     ],
     stack: ["Python", "Django", "REST API", "Celery", "PostgreSQL", "Docker"],
     links: {},
     featured: false,
-    category: ["Healthcare", "Automation"],
-    isNDA: true
+    category: ["Automation"],
+    isNDA: true,
   },
   {
-    id: "nda-2",
-    title: "Healthcare Analytics & Automation",
-    slug: "tekhub-healthcare-analytics",
+    id: "nda-freelance",
+    title: "Analytics & Data Pipelines",
+    slug: "freelance-analytics-pipelines",
     type: "Confidential delivery",
-    organization: "Tekhub Solutions",
+    organization: "Tekhub · Genika",
     oneLiner:
-      "Healthcare data platforms, analytics dashboards, and asynchronous processing for operational teams.",
+      "Backend services, real-time dashboards, and data pipelines for contract clients.",
     highlights: [
-      "Analytics visibility across 200+ hospital and diagnostic units",
-      "Backend services for large-scale healthcare data processing",
-      "Up to 70% performance improvement by moving heavy work to queues",
-      "Cloud storage integrations and database query optimization",
+      "Analytics dashboards used across 200+ client sites",
+      "~70% faster critical endpoints by moving heavy exports to Celery + Redis and S3",
+      "Statistical analysis pipelines in Python and R with automated reporting",
+      "Database query optimization and cloud storage integration",
     ],
-    stack: ["Python", "Django", "Celery", "Redis", "PostgreSQL", "AWS"],
+    stack: ["Python", "Django", "Celery", "Redis", "PostgreSQL", "AWS", "R"],
     links: {},
     featured: false,
-    category: ["Healthcare", "Automation", "React"],
-    isNDA: true
+    category: ["Automation", "React"],
+    isNDA: true,
   },
-  {
-    id: "nda-3",
-    title: "Multiomics Analysis Workflows",
-    slug: "genika-multiomics-workflows",
-    type: "Confidential scientific work",
-    organization: "Genika Multiomics",
-    oneLiner:
-      "Reproducible processing and analysis workflows for multiomics and environmental datasets.",
-    highlights: [
-      "microRNA differential-expression analysis workflows",
-      "Metabolomics and environmental data processing",
-      "Genomics, proteomics, and metabolomics integration",
-      "Reproducible analytical outputs and visualizations",
-    ],
-    stack: ["Python", "R Studio", "Pandas", "Docker", "PostgreSQL"],
-    links: {},
-    featured: false,
-    category: ["Healthcare", "Automation", "Bioinformatics"],
-    isNDA: true
-  }
 ];
 
-export const services = [
+export const principles = [
   {
     id: "1",
-    title: "Custom Web Apps",
-    subtitle: "Django",
-    icon: "Code2",
-    description: "Full-featured web applications built with Django's robust framework.",
-    deliverables: [
-      "User authentication & role management",
-      "Admin dashboards & CRUD interfaces",
-      "Background job processing",
-      "File uploads & management",
-      "Custom business logic"
+    title: "APIs that stay boring",
+    subtitle: "Design",
+    icon: "Webhook",
+    description: "Clear contracts and documented endpoints, so integrations keep working as the product changes.",
+    points: [
+      "OpenAPI / Swagger documentation",
+      "Idempotent, retry-safe operations",
+      "Permissions, pagination, and filtering by default",
     ],
-    timeline: "4-8 weeks"
   },
   {
     id: "2",
-    title: "APIs & Integrations",
-    subtitle: "REST API",
-    icon: "Webhook",
-    description: "RESTful APIs that connect your systems and enable automation.",
-    deliverables: [
-      "JWT authentication",
-      "Pagination & filtering",
-      "OpenAPI/Swagger docs",
-      "Third-party integrations",
-      "Webhooks & callbacks"
+    title: "Heavy work off the request path",
+    subtitle: "Async",
+    icon: "Workflow",
+    description: "Queues and scheduled jobs keep the app fast under load and make long-running work observable.",
+    points: [
+      "Celery + Redis workers and Celery Beat",
+      "Progress tracking and audit events",
+      "Exports delivered from object storage",
     ],
-    timeline: "2-6 weeks"
   },
   {
     id: "3",
-    title: "Data Automation & Reporting",
-    subtitle: "Pandas + Celery",
-    icon: "FileSpreadsheet",
-    description: "Transform raw data into actionable reports automatically.",
-    deliverables: [
-      "Excel/CSV processing pipelines",
-      "Data validation & cleaning",
-      "PDF report generation",
-      "Scheduled jobs & alerts",
-      "Audit logs & history"
+    title: "Security and tenancy first",
+    subtitle: "Data",
+    icon: "ShieldCheck",
+    description: "Multi-tenant boundaries, authentication, and data integrity are designed in, not bolted on.",
+    points: [
+      "Organization-level data isolation",
+      "SSO (SAML) and JWT authentication",
+      "Dependency and permission audits",
     ],
-    timeline: "2-4 weeks"
   },
   {
     id: "4",
-    title: "DevOps & Deploy",
-    subtitle: "Docker + CI/CD",
-    icon: "Cloud",
-    description: "Get your application production-ready and deployed.",
-    deliverables: [
-      "Docker containerization",
-      "Environment configuration",
-      "CI/CD pipeline setup",
-      "Cloud deployment guidance",
-      "Monitoring & logging"
+    title: "AI-assisted, human-owned",
+    subtitle: "AI",
+    icon: "Sparkles",
+    description: "LLM features and agent tooling where they add real value, with code that is reviewed, tested, and owned.",
+    points: [
+      "LLM API integrations",
+      "AI agents and MCP tooling",
+      "Tests and code review on every change",
     ],
-    timeline: "1-2 weeks"
-  }
+  },
 ];
 
 export const experience = [
   {
     id: "1",
-    role: "Senior Backend Engineer",
-    company: "Bioma Genetics",
+    role: "Python Software Engineer",
+    company: "Yello · Symba platform",
     type: "Contract",
-    period: "Jul 2025 – Present",
-    location: "São Paulo, Brazil · Remote",
+    period: "Jul 2026 – Present",
+    location: "Chicago, US · Remote",
     highlights: [
-      "Lead backend development supporting healthcare and biotechnology operations.",
-      "Design services that process, validate, and structure clinical and omics data.",
-      "Build REST APIs and asynchronous workflows for laboratory and clinical integrations.",
-      "Automate diagnostic PDF and Excel reporting to reduce repetitive operational work."
-    ]
+      "Build and evolve backend features in Python, Django, and DRF across participant journeys, events, notifications, and program administration.",
+      "Work on the multi-tenant architecture, enforcing organization-level data isolation and access control.",
+      "Implement enterprise SSO (SAML) integrations and async workflows with Celery, Celery Beat, and Redis.",
+      "Drive security improvements and test coverage (pytest, Vitest) through GitLab CI/CD and Docker; use AI coding agents and MCP tooling daily.",
+    ],
   },
   {
     id: "2",
-    role: "Full-stack Developer",
-    company: "Tekhub Solutions",
-    type: "Self-employed",
-    period: "Oct 2024 - Present",
-    location: "São Paulo, Brazil · Remote",
+    role: "Senior Backend Engineer",
+    company: "Bioma Genetics",
+    type: "Contract",
+    period: "Jul 2025 – Aug 2026",
+    location: "Remote",
     highlights: [
-      "Develop healthcare data platforms and analytics systems used across 200+ hospital and diagnostic units.",
-      "Built production analytics dashboards for real-time operational monitoring.",
-      "Improved performance by up to 70% by moving heavy workloads to Celery and Redis.",
-      "Integrated cloud storage and optimized database queries for reliability and scale."
-    ]
+      "Led backend development of the company's operations platform: data ingestion, validation, authentication, and third-party integrations.",
+      "Built REST APIs for partner and internal integrations, plus Celery pipelines for large-volume data processing.",
+      "Automated PDF/Excel report generation, removing a recurring manual workload from operations teams.",
+    ],
   },
   {
     id: "3",
-    role: "Full-stack Developer",
-    company: "Genika Multiomics",
-    type: "Self-employed",
+    role: "Freelance Software Engineer",
+    company: "Tekhub Solutions & Genika Multiomics",
+    type: "Independent contractor",
     period: "Oct 2024 – Present",
-    location: "São Paulo, Brazil · Remote",
+    location: "Remote",
     highlights: [
-      "Build reproducible bioinformatics and data-processing systems for multiomics datasets.",
-      "Develop microRNA differential-expression workflows using Python, R, and DESeq2.",
-      "Process metabolomics and environmental hydrocarbon analysis data.",
-      "Integrate genomics, proteomics, and metabolomics data into structured analytical outputs."
-    ]
+      "Built backend services and real-time analytics dashboards (Django, PostgreSQL) used across 200+ client sites.",
+      "Cut response times on critical endpoints by ~70% by moving heavy exports to Celery + Redis with files delivered from S3.",
+      "Built data-processing and statistical analysis pipelines in Python and R with automated reporting.",
+    ],
   },
   {
     id: "4",
-    role: "Student Researcher",
-    company: "Ribeirao Preto Medical School (FMRP), University of Sao Paulo (USP)",
-    type: "Scientific Initiation",
-    period: "Apr 2023 - Sep 2023 · 6 mos",
-    location: "Departamento de Genética USP - Ribeirão Preto, São Paulo, Brasil",
+    role: "Software Engineer Intern",
+    company: "Eurofins Brazil",
+    type: "Internship",
+    period: "Oct 2023 – Oct 2024",
+    location: "Remote",
     highlights: [
-      "Scientific Initiation focused on Bioinformatics and the analysis of genomic data."
-    ]
+      "Built Django tools and Selenium-based extraction pipelines that automated research data collection.",
+    ],
   },
   {
     id: "5",
-    role: "P&D Developer",
-    company: "Eurofins Brazil Food and Environmental Analysis",
-    type: "Internship",
-    period: "Oct 2023 – Oct 2024",
-    location: "Indaiatuba, São Paulo, Brazil (Remote)",
-    highlights: [
-      "Developed and maintained Django projects focused on web APIs and web scraping for food metagenomics and proteomics research.",
-      "Integrated complex scientific data into scalable web platforms, facilitating better accessibility for research teams."
-    ]
+    role: "Student Researcher",
+    company: "University of São Paulo (USP)",
+    type: "Research",
+    period: "Apr 2023 – Sep 2023",
+    location: "Ribeirão Preto, Brazil",
+    highlights: ["Data-processing scripts and pipelines for large datasets."],
   },
   {
     id: "6",
-    role: "Intern & TT-2 Scholarship Holder",
+    role: "Software Engineering Intern / Scholarship",
     company: "Kidopi",
-    type: "Internship / Scholarship",
+    type: "Internship",
     period: "Aug 2021 – Oct 2022",
-    location: "Ribeirão Preto, São Paulo, Brazil",
+    location: "Ribeirão Preto, Brazil",
     highlights: [
-      "Improved the CleverCare system by delivering new features, access methods, and internationalization support",
-      "Contributed to database and front-end development using PHP",
-      "Worked on ML experiments to support product improvements"
-    ]
-  }
+      "Delivered features, access control, and internationalization for a production web platform (PHP, SQL).",
+    ],
+  },
 ];
 
 export const skills = {
-  backend: ["Python", "Django", "REST API", "Celery", "Redis"],
-  data: ["Pandas", "Matplotlib", "ReportLab", "R Studio"],
-  database: ["PostgreSQL", "MySQL"],
-  frontend: ["React", "Tailwind", "Vite"],
-  devops: ["Docker", "AWS", "Heroku", "Git"],
-  domain: ["Bioinformatics", "Healthcare"]
+  backend: ["Python", "Django", "Django REST Framework", "Celery", "Redis", "REST API"],
+  ai: ["LLM APIs", "AI Agents", "MCP"],
+  data: ["PostgreSQL", "Pandas", "R"],
+  frontend: ["React", "TypeScript", "Tailwind", "Vite"],
+  devops: ["Docker", "AWS", "GitLab CI", "GitHub Actions", "Heroku", "Git"],
+  testing: ["pytest", "Vitest", "OpenAPI/Swagger"],
 };
+
+export const resumes = [
+  { label: "English", href: "/cv/Gabriel_Rosa_Arcangelo_Resume_EN.pdf" },
+  { label: "English (US Letter)", href: "/cv/Gabriel_Rosa_Arcangelo_Resume_EN_Letter.pdf" },
+  { label: "Português", href: "/cv/Gabriel_Rosa_Arcangelo_Curriculo_PT-BR.pdf" },
+  { label: "Español", href: "/cv/Gabriel_Rosa_Arcangelo_CV_ES.pdf" },
+];
 
 export const socialLinks = {
   github: "https://github.com/Gabriel-Rosa-Arcangelo",
   linkedin: "https://www.linkedin.com/in/gabriel-rosa-arcangelo/",
   website: "https://gabrielrosadev.tech/",
-  email: "grosarcangelo@gmail.com"
+  email: "grosarcangelo@gmail.com",
 };

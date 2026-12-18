@@ -4,7 +4,8 @@ import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight,
   Building2,
-  Dna,
+  CalendarCheck,
+  FileDown,
   Gauge,
   Github,
   Linkedin,
@@ -23,7 +24,7 @@ import ContactForm from "@/components/ContactForm";
 import ArchitecturePanel from "@/components/ArchitecturePanel";
 import ProjectDirectory from "@/components/ProjectDirectory";
 import TechIcon from "@/components/TechIcon";
-import { projects, ndaProjects, services, experience, skills, socialLinks } from "@/data/projects";
+import { projects, ndaProjects, principles, experience, skills, socialLinks, resumes } from "@/data/projects";
 
 const sectionByPath: Record<string, string> = {
   "/projects": "projects",
@@ -36,24 +37,24 @@ const sectionByPath: Record<string, string> = {
 
 const impactMetrics = [
   {
+    value: "5+",
+    label: "years shipping production software",
+    icon: CalendarCheck,
+  },
+  {
     value: "200+",
-    label: "healthcare units supported",
+    label: "client sites served by my dashboards",
     icon: Building2,
   },
   {
-    value: "70%",
-    label: "performance gain on async workloads",
+    value: "~70%",
+    label: "faster critical endpoints via async queues",
     icon: Gauge,
   },
   {
-    value: "8",
-    label: "public engineering case studies",
+    value: "6",
+    label: "public projects with tests and CI",
     icon: ServerCog,
-  },
-  {
-    value: "3",
-    label: "active healthcare & biotech roles",
-    icon: Dna,
   },
 ];
 
@@ -108,7 +109,7 @@ const Index = () => {
                 className="max-w-full text-[10px] font-mono uppercase leading-relaxed tracking-[0.22em] text-accent sm:text-xs sm:tracking-[0.35em]"
               >
                 <span className="hero-tag max-w-full text-left">
-                  Senior Backend Engineer · Healthcare & Biotech
+                  Senior Python/Django &amp; AI Engineer
                 </span>
               </motion.p>
 
@@ -128,9 +129,9 @@ const Index = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="mt-6 max-w-2xl text-lg text-muted-foreground"
               >
-                I design backend platforms, APIs, and data pipelines that turn healthcare and
-                biological workflows into reliable software. Built with Python, Django, Celery,
-                PostgreSQL, and a production-first mindset.
+                I build the software layer between models and real users: APIs, multi-tenant SaaS
+                backends, async workflows, and LLM-powered features. Python, Django, Celery, and
+                PostgreSQL, shipped to production and kept running.
               </motion.p>
 
               <motion.div
@@ -145,15 +146,16 @@ const Index = () => {
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
-                <Link to="/contact" className="w-full sm:w-auto">
+                <a href={resumes[0].href} download className="w-full sm:w-auto">
                   <Button
                     size="lg"
                     variant="outline"
                     className="w-full border-primary/50 bg-primary/15 text-primary shadow-[0_16px_36px_-24px_hsl(var(--primary)/0.7)] hover:bg-primary/25 sm:w-auto"
                   >
-                    Let&apos;s Talk
+                    <FileDown className="h-4 w-4" />
+                    Download CV
                   </Button>
-                </Link>
+                </a>
               </motion.div>
 
               <motion.div
@@ -299,10 +301,10 @@ const Index = () => {
                 <div>
                   <p className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-amber-200">
                     <LockKeyhole className="h-3.5 w-3.5" />
-                    Confidential professional work
+                    Professional work
                   </p>
                   <h3 className="mt-2 text-xl font-display font-semibold text-foreground">
-                    Real-world impact, described at a safe level
+                    Production impact, described at a safe level
                   </h3>
                   <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
                     These summaries cover outcomes and engineering capabilities only. They exclude
@@ -332,8 +334,8 @@ const Index = () => {
           <div className="container">
             <SectionHeader
               subtitle="Experience"
-              title="From research to production systems"
-              description="Current work across healthcare, laboratory operations, analytics, and multiomics, followed by the technical foundation that shaped it."
+              title="From research to production SaaS"
+              description="Backend work for a US enterprise SaaS platform and data-intensive products, followed by the foundation that shaped it."
             />
             <ExperienceTimeline experience={experience} />
           </div>
@@ -346,14 +348,14 @@ const Index = () => {
         <section id="services" className="py-20 md:py-28">
           <div className="container">
             <SectionHeader
-              subtitle="Capabilities"
-              title="How I turn operational complexity into software"
-              description="Backend architecture, integrations, data automation, and production delivery for teams working with complex workflows."
+              subtitle="How I work"
+              title="Engineering principles I bring to a team"
+              description="The habits behind the projects: predictable APIs, async by default, security designed in, and AI used where it helps."
             />
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {services.map((service, index) => (
-                <ServiceCard key={service.id} service={service} index={index} />
+              {principles.map((principle, index) => (
+                <ServiceCard key={principle.id} service={principle} index={index} />
               ))}
             </div>
           </div>
@@ -388,6 +390,7 @@ const Index = () => {
                       "Observability",
                       "Security",
                       "Data Pipelines",
+                      "LLM Integration",
                     ].map((item) => (
                       <span key={item} className="tech-badge">
                         {item}
@@ -412,8 +415,8 @@ const Index = () => {
                 <div className="flex w-full max-w-none flex-col items-start gap-4 text-left lg:max-w-sm lg:items-center lg:text-center">
                   <div className="h-44 w-44 overflow-hidden rounded-full border-4 border-primary/40 bg-card shadow-[0_0_40px_-24px_hsl(var(--primary)/0.6)] sm:h-52 sm:w-52">
                     <img
-                      src="/profile.png"
-                      alt="Gabriel Rosa"
+                      src="/profile.jpg"
+                      alt="Gabriel Rosa Arcangelo"
                       className="h-full w-full object-cover"
                       loading="lazy"
                     />
@@ -423,7 +426,7 @@ const Index = () => {
                       Profile
                     </p>
                     <p className="mt-2 text-sm text-muted-foreground">
-                      Backend engineering for healthcare, biotech, and data-driven products.
+                      Backend and AI engineering for SaaS and data-intensive products.
                     </p>
                   </div>
                 </div>
@@ -459,15 +462,15 @@ const Index = () => {
   <span className="code-punct">{"{"}</span>
   {"\n"}    <span className="code-prop">role</span>
   <span className="code-punct">: </span>
-  <span className="code-string">&quot;Senior Backend Engineer&quot;</span>
+  <span className="code-string">&quot;Senior Python/Django &amp; AI Engineer&quot;</span>
   <span className="code-punct">,</span>
   {"\n"}    <span className="code-prop">focus</span>
   <span className="code-punct">: [</span>
   <span className="code-string">&quot;REST APIs&quot;</span>
   <span className="code-punct">, </span>
-  <span className="code-string">&quot;Data Pipelines&quot;</span>
+  <span className="code-string">&quot;Async Workflows&quot;</span>
   <span className="code-punct">, </span>
-  <span className="code-string">&quot;Automated Reporting&quot;</span>
+  <span className="code-string">&quot;LLM Integrations&quot;</span>
   <span className="code-punct">],</span>
   {"\n"}    <span className="code-prop">stack</span>
   <span className="code-punct">: [</span>
@@ -483,13 +486,11 @@ const Index = () => {
   <span className="code-punct">],</span>
   {"\n"}    <span className="code-prop">domain</span>
   <span className="code-punct">: [</span>
-  <span className="code-string">&quot;Healthcare&quot;</span>
+  <span className="code-string">&quot;Enterprise SaaS&quot;</span>
   <span className="code-punct">, </span>
-  <span className="code-string">&quot;Genomics&quot;</span>
+  <span className="code-string">&quot;Data Platforms&quot;</span>
   <span className="code-punct">, </span>
-  <span className="code-string">&quot;Metagenomics&quot;</span>
-  <span className="code-punct">, </span>
-  <span className="code-string">&quot;Proteomics&quot;</span>
+  <span className="code-string">&quot;AI Tooling&quot;</span>
   <span className="code-punct">],</span>
   {"\n"}    <span className="code-prop">strengths</span>
   <span className="code-punct">: [</span>
@@ -517,8 +518,8 @@ const Index = () => {
                   {showWhoAmI && (
                     <div className="mt-3 rounded-xl border border-[#44475a] bg-[#1f212a] p-3 text-xs text-[#f8f8f2]">
                       <span className="code-keyword">Output:</span>{" "}
-                      Senior Backend Engineer · Biomedical Informatics · Python/Django · REST APIs & Data
-                      Pipelines · Healthcare & Omics Data
+                      Senior Python/Django &amp; AI Engineer · APIs &amp; async workflows · Multi-tenant SaaS
+                      · LLM integrations · Remote
                     </div>
                   )}
                 </div>
@@ -527,25 +528,25 @@ const Index = () => {
               <div className="w-full">
                 <SectionHeader
                   subtitle="About"
-                  title="Senior Backend Engineer"
-                  description="Biomedical Informatics background with a focus on production-ready healthcare and biotech systems."
+                  title="Senior Python/Django & AI Engineer"
+                  description="Production backends for SaaS and data-intensive products, with a growing focus on LLM-powered features."
                   align="left"
                 />
                 <div className="space-y-4 text-muted-foreground max-w-none text-left md:text-justify">
                   <p>
-                    I&apos;m a Senior Backend Engineer with a strong foundation in Biomedical Informatics from USP
-                    (Universidade de Sao Paulo). I specialize in designing and shipping
-                    production-ready backends using Python and Django.
+                    I&apos;m a backend engineer with 5+ years shipping production software in Python and
+                    Django. Today I work on a US enterprise SaaS platform with a distributed team:
+                    multi-tenant APIs, enterprise SSO, async workflows, and security hardening.
                   </p>
                   <p>
-                    My work spans REST APIs, data pipelines, and automated reporting workflows that
-                    transform complex healthcare and scientific data into usable insights. I have
-                    hands-on experience with omics data - including genomics, metagenomics, and
-                    proteomics.
+                    Before that I built data platforms, real-time dashboards, and reporting pipelines for
+                    data-heavy products, including moving heavy exports to Celery and S3 for ~70% faster
+                    critical endpoints. I&apos;m increasingly working with LLM integrations, AI agents, and
+                    MCP tooling.
                   </p>
                   <p>
-                    I prioritize performance, data integrity, and clean architecture so teams can trust
-                    their systems and move faster.
+                    I studied Biomedical Informatics at the University of São Paulo (USP), which taught me
+                    to care about data integrity, performance, and clean architecture.
                   </p>
                 </div>
                 <div className="mt-6 glass-card p-6">
@@ -553,8 +554,8 @@ const Index = () => {
                     Availability
                   </h4>
                   <p className="mt-2 text-sm text-foreground">
-                    Open to freelance and long-term collaborations. Async-friendly, with weekly syncs when
-                    needed.
+                    Open to remote full-time or long-term contract roles with international teams.
+                    Async-friendly, with overlap for US and EU business hours.
                   </p>
                 </div>
               </div>
@@ -571,8 +572,8 @@ const Index = () => {
           <div className="container">
             <SectionHeader
               subtitle="Contact"
-              title="Let&apos;s build something dependable"
-              description="Share your idea or timeline and I&apos;ll get back with next steps."
+              title="Let&apos;s talk"
+              description="Hiring for a backend or AI engineering role? Send a note or grab my CV."
             />
             <div className="mx-auto max-w-5xl">
               <ContactForm />

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Activity, CheckCircle2, Database, Server, Workflow } from "lucide-react";
+import { Activity, CheckCircle2, Database, Server, Sparkles, Workflow } from "lucide-react";
 
 const layers = [
   {
@@ -19,6 +19,12 @@ const layers = [
     detail: "PostgreSQL + object storage",
     icon: Database,
     status: "replicated",
+  },
+  {
+    label: "AI layer",
+    detail: "LLM APIs · agents · MCP tools",
+    icon: Sparkles,
+    status: "assisting",
   },
 ];
 
